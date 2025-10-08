@@ -6,23 +6,23 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
+    public function index() {
+        if(Auth::id()){
+            $usertype=Auth()->user()->usertype;
+            if($usertype=='user') {
+                return view('dashboard');
+            }
+            elseif ($usertype=='admin'){
+                return  view('admin.adminhome');
+            }
+            else {
+                return redirect()->back();
+            }
+        }
+    }
+    public function homepage()
     {
-        $this->middleware('auth');
+        return view('home.homepage');
     }
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index()
-    {
-        return view('home');
-    }
 }
